@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Vani 💌</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #2a004f, #4b0082, #1e0033);
+  font-family: Georgia, serif;
+  overflow: hidden;
+  color: white;
+}
+
+/* Hide sections initially */
+#main, #final {
+  display: none;
+  position: absolute;
+  text-align: center;
+}
+
+/* Envelope Container */
+.envelope-container {
+  position: relative;
+  width: 380px;
+  height: 250px;
+  cursor: pointer;
+  perspective: 1200px;
+}
+
+/* Envelope */
+.envelope {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, #ff7aa2, #ff4d6d);
+  border-radius: 14px;
+  box-shadow: 
+    0 20px 40px rgba(0,0,0,0.5),
+    inset 0 0 20px rgba(255,215,0,0.2);
+  border: 2px solid gold;
+  overflow: hidden;
+  transition: 0.5s ease;
+}
+
+/* Golden inner frame */
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 2px solid rgba(255,215,0,0.7);
+  border-radius: 10px;
+}
+
+/* Flap */
+.flap {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, #ff4d6d, #ff2e63);
+  clip-path: polygon(0 0, 50% 65%, 100% 0);
+  transform-origin: top;
+  transition: transform 0.8s ease;
+}
+
+.open .flap {
+  transform: rotateX(180deg);
+}
+
+/* Shake */
+.shake {
+  animation: shake 0.5s ease-in-out 3;
+}
+@keyframes shake {
+  25% { transform: rotate(2deg); }
+  50% { transform: rotate(-2deg); }
+}
+
+/* Metallic V */
+.monogram {
+  position: absolute;
+  bottom:30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 50px;
+  font-weight: bold;
+  background: linear-gradient(
+    120deg,
+    #b8860b 0%,
+    #ffd700 25%,
+    #fff8dc 50%,
+    #ffd700 75%,
+    #b8860b 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: metallicShine 3s linear infinite;
+  z-index: 5;
+}
+
+@keyframes metallicShine {
+  to { background-position: 200% center; }
+}
+
+/* Wax Seal */
+.wax-seal {
+  position: absolute;
+  width: 75px;
+  height: 75px;
+  background: radial-gradient(circle at 30% 30%, #b30000, #6e0000 70%);
+  border-radius: 50%;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow:
+    inset 0 5px 10px rgba(0,0,0,0.4),
+    0 8px 20px rgba(0,0,0,0.6);
+  z-index: 4;
+}
+
+.wax-seal::after {
+  content: "V";
+  position: absolute;
+  color: rgba(255,215,0,0.9);
+  font-weight: bold;
+  font-size: 28px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Hide seal + V when open */
+.open .monogram,
+.open .wax-seal {
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.6s ease;
+}
+
+/* Paper */
+.paper {
+  position: absolute;
+  width: 420px;
+  max-height: 500px;   /* allow more height */
+  background: #fffaf0;
+  color: black;
+  border-radius: 12px;
+  padding: 40px;
+  box-sizing: border-box;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.8s ease, transform 0.8s ease;;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+  overflow-y: auto;    /* scroll if content exceeds */
+}
+
+.slide-back {
+  transform: scale(0.8) translateY(50px);
+  opacity: 0;
+}
+
+.show-paper .paper {
+  opacity: 1;
+  transform: scale(1);
+  animation: shine 2s linear infinite;
+  
+}
+
+.paper h2 { text-align: center; }
+
+/* Buttons */
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  position: absolute;
+}
+
+#yesBtn {
+  background: white;
+  color: #ff4e88;
+  top: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+#noBtn {
+  background: #222;
+  color: white;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Final */
+.popMessage {
+  font-size: 2rem;
+  animation: pop 1s ease forwards;
+}
+
+@keyframes pop {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Heart Explosion */
+.explode {
+  position: absolute;
+  font-size: 30px;
+  animation: explodeAnim 1s ease-out forwards;
+}
+
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.3);
+    pointer-events: none;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh); opacity: 0; }
+    20% { opacity: 0.4; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+@keyframes explodeAnim {
+  100% { transform: translate(var(--x), var(--y)); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope-container" onclick="openLetter()" id="container">
+  <div class="envelope" id="env">
+    <div class="flap"></div>
+    <div class="monogram">V</div>
+    <div class="wax-seal"></div>
+  </div>
+
+  <div class="paper">
+    <h2>Hello Vani...</h2>
+    <p id="letterText"></p>
+  <div class="paper" id="paper">
+ 
+</div>
+  
+  </div>
+</div>
+
+<div id="main">
+  <h1>Will You Be My Valentine Vani? 💖</h1>
+  <button id="yesBtn">Yes 💘</button>
+  <button id="noBtn">No 🙈</button>
+</div>
+
+<div id="final">
+  <div class="popMessage">
+    Thank You for choosing me 💖<br>
+    Mujhe pata tha app mujhe pasand karo ge ❤️✨
+  </div>
+</div>
+
+<script>
+const text =  `Long time no see. Aap kaise ho?
+
+Bahut time ho gaya hai aap se mile hue, 
+par aaj bhi main aapki yaadon mein hi rehta hoon. 
+Aaj bhi main aapke khayalon mein rehta hoon.
+
+Har pal, har lamha bas aapke hi baare mein sochta rehta hoon. 
+Haan, main jaanta hoon ki aap mujhse pyaar nahi karti, 
+par kya karun... main aaj bhi sirf aapse hi mohabbat karta hoon.
+
+Haan, main jaanta hoon ki aap kisi aur ko pasand karti ho, 
+par main aaj bhi sirf aapse hi mohabbat karta hoon.
+
+Isliye aaj bhi aapse ek sawaal poochna chahta hoon...`;
+
+let index = 0;
+let started = false;
+
+function typeWriter() {
+  if (index < text.length) {
+    let char = text.charAt(index);
+    if (char === "\n") {
+      document.getElementById("letterText").innerHTML += "<br><br>";
+    } else {
+      document.getElementById("letterText").innerHTML += char;
+    }
+    index++;
+    setTimeout(typeWriter, 100);
+  } else {
+    // Show Valentine question after letter is done
+    setTimeout(() => {
+      document.getElementById("container").style.display = "none";
+      document.getElementById("main").style.display = "block";
+    }, 1500);
+  }
+}
+
+function openLetter() {
+  if (started) return;
+
+  const container = document.getElementById("container");
+  const envelope = document.getElementById("env");
+
+  envelope.classList.add("shake");
+
+  setTimeout(() => {
+    container.classList.add("open");
+  }, 1500);
+
+  setTimeout(() => {
+    container.classList.add("show-paper");
+    typeWriter();
+  }, 2300);
+
+  started = true;
+}
+
+document.addEventListener("click", (e) => {
+  if (paper.classList.contains("show-paper")) {
+    // Only hide if click is NOT on Yes/No buttons
+    if (e.target !== yesBtn && e.target !== noBtn) {
+      // Add slide-back class
+      paper.classList.add("slide-back");
+
+      // After animation, remove show-paper class and reset
+      setTimeout(() => {
+        paper.classList.remove("show-paper");
+        paper.classList.remove("slide-back");
+        paper.style.opacity = 0;
+        paper.style.transform = "scale(0.8) translateY(0)";
+      }, 800); // matches the CSS transition
+    }
+  }
+});
+
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.left = Math.random() * 80 + "%";
+  noBtn.style.top = Math.random() * 70 + "%";
+});
+
+yesBtn.addEventListener("click", () => {
+  heartExplosion();
+  document.getElementById("main").style.display = "none";
+  document.getElementById("final").style.display = "block";
+});
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 80 + 80 + "px";
+    heart.style.animationDuration = Math.random() * 7 + 7 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 14000);
+}
+setInterval(createHeart, 300);
+
+/* Explosion */
+function heartExplosion() {
+    for (let i = 0; i < 40; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("explode");
+        heart.innerHTML = "❤";
+
+        const x = (Math.random() - 0.5) * 500 + "px";
+        const y = (Math.random() - 0.5) * 500 + "px";
+
+        heart.style.setProperty("--x", x);
+        heart.style.setProperty("--y", y);
+
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1000);
+    }
+}
+</script>
+
+</body>
+</html>
